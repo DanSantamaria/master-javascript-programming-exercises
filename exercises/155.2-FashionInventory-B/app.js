@@ -19,7 +19,25 @@ let currentInventory = [
 
 function renderAverageCostPerDesigner(inventory) {
     // your code here
+    let result = [];
   
+    for(let i = 0; i < inventory.length; i++) {
+      let sumPrice = 0;
+      let length = inventory[i].shoes.length; 
+      
+      for(let j = 0; j < inventory[i].shoes.length; j++) {
+        sumPrice += inventory[i].shoes[j].price;
+      }
+        
+      let average =  sumPrice / length;
+      
+      result.push({
+        name: inventory[i].name,
+        averagePrice: average
+      })
+    }
+    return result;
+
 }
 
 console.log(renderAverageCostPerDesigner(currentInventory));

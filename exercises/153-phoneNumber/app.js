@@ -3,25 +3,29 @@ function PhoneNumberFormatter(numbers) {
 }
 
 PhoneNumberFormatter.prototype.render = function() {
-  let string = '';
   // your code here
+  let string = this.parenthesize(this.getAreaCode()) + ' ' + this.getExchangeCode() + '-' + this.getLineNumber();
+  
+  console.log(this.parenthesize(this.getAreaCode()));
+  console.log(this.getExchangeCode());
+  console.log(this.getLineNumber());
   
   return string;
 };
 
 PhoneNumberFormatter.prototype.getAreaCode = function() {
   // your code here
-  
+  return this.slice(0,3)
 };
 
 PhoneNumberFormatter.prototype.getExchangeCode = function() {
   // your code here
-  
+  return this.slice(3,6)
 };
 
 PhoneNumberFormatter.prototype.getLineNumber = function() {
   // your code here
-  
+  return this.slice(6,11)
 };
 
 PhoneNumberFormatter.prototype.parenthesize = function(string) {

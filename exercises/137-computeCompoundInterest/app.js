@@ -1,5 +1,8 @@
 function computeCompoundInterest(principal, interestRate, compoundingFrequency, timeInYears) {
   // your code here
+  const amn = principal * Math.pow((1 + (interestRate / compoundingFrequency)), (compoundingFrequency * timeInYears)); 
+  
+  return amn - principal;
   
 }
 

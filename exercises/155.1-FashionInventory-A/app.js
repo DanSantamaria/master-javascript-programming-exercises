@@ -21,7 +21,19 @@ function renderInventory(inventory) {
     // your code here
     // hint: before you just dive into coding...
     // it's a good idea to sketch out a skeleton like you've been seeing earlier in this module...
+    //console.log(inventory[0].shoes[0].price)
+  
+    let result = [];
     
+    for(let i = 0; i < inventory.length; i++) {
+      //console.log('FIRST',inventory[i].name);
+      
+      for(let j = 0; j < inventory[i].shoes.length; j++) {
+        //console.log('SECOND',inventory[i].shoes[j].price)
+        result.push([inventory[i].name, inventory[i].shoes[j].name, inventory[i].shoes[j].price])
+      }
+    }
+    return result;
 }
 
 console.log(renderInventory(currentInventory))

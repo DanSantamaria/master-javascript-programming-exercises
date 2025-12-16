@@ -1,6 +1,20 @@
 function detectOutlierValue(string) {
-    // your code here
-    
+  let even = [];
+  let odd = [];
+  let nums = string.split(' ');
+  
+  for (let num of nums) {
+    if (num % 2 === 0) even.push(num);
+    if (num % 2 !== 0) odd.push(num);
+  }
+  
+  let outlier = even.length < odd.length ? even : odd;
+  
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] === outlier[0]) {
+      return i + 1;
+    }
+  }
 }
 
 // Third number is odd, while the rest of the numbers are even
